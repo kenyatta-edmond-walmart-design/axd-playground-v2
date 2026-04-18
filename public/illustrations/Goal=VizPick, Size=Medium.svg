@@ -1,0 +1,56 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" rx="32" fill="#A9DDF7"/>
+<mask id="mask0_2_101804" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<rect width="64" height="64" rx="32" fill="white"/>
+</mask>
+<g mask="url(#mask0_2_101804)">
+<path d="M67 46H-2V49H67V46Z" fill="#ACADB0"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6 46H22V34H6V46Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 38H16V34H12V38Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18 45H21V42H18V45Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18 45H21V44H18V45Z" fill="#F8F8F8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24 46H40V34H24V46Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M30 38H34V34H30V38Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M36 45H39V42H36V45Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M36 45H39V44H36V45Z" fill="#F8F8F8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M42 46H58V34H42V46Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M48 38H52V34H48V38Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M54 45H57V42H54V45Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M54 45H57V44H54V45Z" fill="#F8F8F8"/>
+<path d="M67 28H-2V31H67V28Z" fill="#ACADB0"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6 28H22V16H6V28Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 20H16V16H12V20Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18 27H21V24H18V27Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18 27H21V26H18V27Z" fill="#F8F8F8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24 28H40V16H24V28Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M30 20H34V16H30V20Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M36 27H39V24H36V27Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M36 27H39V26H36V27Z" fill="#F8F8F8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M42 28H58V16H42V28Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M48 20H52V16H48V20Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M54 27H57V24H54V27Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M54 27H57V26H54V27Z" fill="#F8F8F8"/>
+<rect x="30" y="24.0454" width="36" height="70.2" rx="3.65532" fill="white"/>
+<rect x="31.5244" y="25.2661" width="32.9492" height="67.453" rx="2.05893" fill="#F1F1F2"/>
+<mask id="mask1_2_101804" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="31" y="25" width="34" height="68">
+<rect x="31.5244" y="25.2661" width="32.9492" height="67.453" rx="2.05893" fill="white"/>
+</mask>
+<g mask="url(#mask1_2_101804)">
+<rect x="31.5244" y="25.2661" width="32.9492" height="67.453" fill="#001E60"/>
+<path d="M31.5244 25.2661L64.4736 25.2661L64.4736 31.7192L31.5244 31.7192L31.5244 25.2661Z" fill="#0053E2"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M34.9995 46H50.9995L50.9995 34H34.9995L34.9995 46Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M40.9995 38L44.9995 38L44.9995 34L40.9995 34L40.9995 38Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M46.9995 45L49.9995 45L49.9995 42L46.9995 42L46.9995 45Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M46.9995 45L49.9995 45L49.9995 44L46.9995 44L46.9995 45Z" fill="#F8F8F8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M52.9995 46H68.9995V34H52.9995V46Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M58.9995 38L62.9995 38L62.9995 34L58.9995 34L58.9995 38Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M34.9995 63H50.9995L50.9995 51H34.9995L34.9995 63Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M40.9995 55L44.9995 55L44.9995 51L40.9995 51L40.9995 55Z" fill="#FBE298"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M46.9995 62L49.9995 62L49.9995 59L46.9995 59L46.9995 62Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M46.9995 62L49.9995 62L49.9995 61L46.9995 61L46.9995 62Z" fill="#F8F8F8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M52.9995 63H68.9995V51H52.9995V63Z" fill="#E8BE8F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M58.9995 55L62.9995 55L62.9995 51L58.9995 51L58.9995 55Z" fill="#FBE298"/>
+</g>
+</g>
+<circle opacity="0.2" cx="32" cy="32" r="31.2" stroke="#0053E2" stroke-width="1.6"/>
+</svg>

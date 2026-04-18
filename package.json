@@ -1,0 +1,51 @@
+{
+  "name": "mywalmart-design-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MyWalmart mobile design preview — renders React Native screens in browser",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-navigation/material-top-tabs": "^7.4.23",
+    "@react-navigation/native": "^7.2.2",
+    "@react-navigation/stack": "^7.8.9",
+    "@reduxjs/toolkit": "^1.9.7",
+    "@shopify/flash-list": "^2.3.1",
+    "@walmart/ax-components": "^1.5.1",
+    "@walmart/gtp-shared-components": "^2.2.8",
+    "axios": "^1.14.0",
+    "crypto-js": "^4.2.0",
+    "i18next": "^23.16.8",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-i18next": "^13.5.0",
+    "react-native": "0.81.5",
+    "react-native-gesture-handler": "^2.31.0",
+    "react-native-reanimated": "^3.19.5",
+    "react-native-safe-area-context": "^5.4.0",
+    "react-native-screens": "^4.24.0",
+    "react-native-svg": "15.12.1",
+    "react-native-tab-view": "^3.5.2",
+    "react-native-web": "~0.21.0",
+    "react-redux": "^8.1.3",
+    "redux": "^4.2.1",
+    "redux-saga": "^1.4.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@rollup/plugin-babel": "^7.0.0",
+    "@svgr/core": "^8.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "babel-plugin-react-native-web": "~0.19.13",
+    "babel-preset-expo": "^12.0.1",
+    "typescript": "~5.8.3",
+    "vite": "^5.0.0",
+    "vite-plugin-svgr": "^4.5.0"
+  }
+}

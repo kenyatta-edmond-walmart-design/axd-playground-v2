@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AX Components — Visual Validation</title>
+  <style>
+    @font-face {
+      font-family: 'EverydaySans';
+      src: url('/fonts/EverydaySans-Light.otf') format('opentype');
+      font-weight: 300;
+    }
+    @font-face {
+      font-family: 'EverydaySans';
+      src: url('/fonts/EverydaySans-Regular.otf') format('opentype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'EverydaySans';
+      src: url('/fonts/EverydaySans-Medium.otf') format('opentype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'EverydaySans';
+      src: url('/fonts/EverydaySans-Bold.otf') format('opentype');
+      font-weight: 700;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'EverydaySans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: #ffffff;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Force EverydaySans on all react-native-web rendered elements */
+    #root, #root * {
+      font-family: 'EverydaySans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    }
+
+    /* React mounts here — full width, no phone frame */
+    #root {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
