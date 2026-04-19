@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { NavHeader, SectionHeader } from '../../components';
+import { AppHeader, SectionHeader } from '../../components';
 import { color, font, spacing, radius, shadow, primitive } from '../bridgeTokens';
 
 const AttentionTile: React.FC<{ count: number | string; label: string; color: string }> = ({ count, label, color: tileColor }) => (
@@ -106,7 +106,7 @@ const bb = StyleSheet.create({
 
 export const ModularsScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={{ flex: 1, backgroundColor: color.bgPage }}>
-    <NavHeader title="Modulars" onBack={onBack} variant="back" iconSize={32} />
+    <AppHeader headerTitle="Modulars" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }} />
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 140 }}>
       <SectionHeader title="Needs attention" />
       <View style={{ flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg }}>

@@ -1,7 +1,7 @@
 /**
  * [AX] TeamSwitcher Components — extracted from CurrentScreen.tsx
  * TeamSwitcher, TeamCard, TeamSwitcherBottomSheetContent, TeamSwitcherDemo
- * Figma node 202:361764
+ *
  */
 
 import React from 'react';

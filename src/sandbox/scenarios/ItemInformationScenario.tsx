@@ -8,7 +8,7 @@
 
 import React, { useState } from 'react';
 import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
-import { NavHeader, Tag, BottomFab } from '../../components';
+import { AppHeader, Tag, BottomFab, SearchSvg, PrintIcon } from '../../components';
 import { Divider } from '../../components/Divider';
 import { Button } from '../../components/Button';
 import { color, font, spacing, radius, shadow } from '../bridgeTokens';
@@ -170,15 +170,11 @@ export const ItemInformationScenario: React.FC<{ onBack?: () => void }> = ({ onB
 
   return (
     <View style={{ flex: 1, backgroundColor: color.bgPage }}>
-      <NavHeader
-        title="Item Information"
-        onBack={onBack}
-        variant="back"
-        rightIcons={[
-          { icon: <Text style={{ color: color.textOnDark, fontSize: 18 }}>🔍</Text>, label: 'Search' },
-          { icon: <Text style={{ color: color.textOnDark, fontSize: 18 }}>🖨️</Text>, label: 'Print' },
+      <AppHeader headerTitle="Item Information" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }}
+        headerRight={[
+          { icon: <SearchSvg color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Search' },
+          { icon: <PrintIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Print' },
         ]}
-        iconSize={32}
       />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 80 }}>
         <ItemDetails />

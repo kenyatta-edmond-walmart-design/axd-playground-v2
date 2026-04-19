@@ -1,6 +1,6 @@
 /**
  * [LD] BottomSheet + SuccessBottomSheetContent — extracted from CurrentScreen.tsx
- * Figma nodes 9541:2212, 24251:31267
+ *
  */
 
 import React from 'react';

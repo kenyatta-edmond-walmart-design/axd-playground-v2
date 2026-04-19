@@ -7,6 +7,8 @@ import { TypographyShowcase } from './screens/TypographyShowcase';
 import { LdIconShowcase } from './screens/LdIconShowcase';
 import { IllustrationShowcase } from './screens/IllustrationShowcase';
 import { ScreensShowcase } from './screens/ScreensShowcase';
+import { WorkflowsShowcase } from './screens/WorkflowsShowcase';
+import { ComponentsShowcase } from './screens/ComponentsShowcase';
 import { SandboxPage } from './sandbox/SandboxPage';
 
 // =============================================================================
@@ -19,10 +21,13 @@ type PageId =
   | 'design-systems-typography'
   | 'design-systems-icons'
   | 'design-systems-illustrations'
-  | 'prefab-components'
+  | 'patterns'
+  | 'components'
   // Model
   | 'blueprint'
-  | 'workflows'
+  // Workflows
+  | 'workflows-canvas'
+  | 'workflows-registry'
   // Proto-build
   | 'sandbox-qa'
   | 'walkthrough';
@@ -66,7 +71,7 @@ const c = {
 interface SubNavItem { id: string; label: string; }
 
 const PAGE_SUB_NAV: Partial<Record<PageId, SubNavItem[]>> = {
-  'prefab-components': [
+  'patterns': [
     { id: 'figma',         label: 'For You' },
     { id: 'todays-plan',   label: "Today's Plan" },
     { id: 'nav',           label: 'Navigation' },
@@ -91,7 +96,7 @@ const PAGE_SUB_NAV: Partial<Record<PageId, SubNavItem[]>> = {
 const NAV_SECTIONS: NavSection[] = [
   {
     id: 'materials',
-    label: 'Materials',
+    label: 'Design Systems',
     // Palette/swatch icon
     icon: 'M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-1 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z',
     items: [
@@ -116,8 +121,13 @@ const NAV_SECTIONS: NavSection[] = [
         icon: 'M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z',
       },
       {
-        id: 'prefab-components',
-        label: 'Prefab Components',
+        id: 'components',
+        label: 'Components',
+        icon: 'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z',
+      },
+      {
+        id: 'patterns',
+        label: 'Patterns',
         icon: 'M3 3h8v8H3V3zm0 10h8v8H3v-8zm10-10h8v8h-8V3zm0 10h8v8h-8v-8z',
       },
     ],
@@ -134,9 +144,16 @@ const NAV_SECTIONS: NavSection[] = [
         icon: 'M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z',
       },
       {
-        id: 'workflows',
-        label: 'Workflows',
-        icon: 'M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z',
+        id: 'workflows-canvas',
+        label: 'Workflow Canvas',
+        // Artboard/canvas icon
+        icon: 'M3 5v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2zm4 0h10v14H7V5z',
+      },
+      {
+        id: 'workflows-registry',
+        label: 'Workflow Registry',
+        // List/registry icon
+        icon: 'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',
       },
     ],
   },
@@ -148,7 +165,7 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       {
         id: 'sandbox-qa',
-        label: 'Sandbox & QA',
+        label: 'Sandbox',
         icon: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM6 10h2v2H6v-2zm0 4h8v2H6v-2zm10 0h2v2h-2v-2zm-6-4h8v2h-8v-2z',
       },
       {
@@ -233,9 +250,10 @@ export const App: React.FC = () => {
     if (hash === 'icons') return 'design-systems-icons';
     if (hash === 'illustrations') return 'design-systems-illustrations';
     if (hash === 'screens') return 'blueprint';
-    if (hash === 'components') return 'prefab-components';
-    if (hash) return (hash as PageId) || 'prefab-components';
-    return 'prefab-components';
+    if (hash === 'workflows') return 'workflows-canvas';
+    if (hash === 'components') return 'patterns';
+    if (hash) return (hash as PageId) || 'patterns';
+    return 'patterns';
   });
 
   // Search state for pages that need it
@@ -300,7 +318,7 @@ export const App: React.FC = () => {
           }}>AX</div>
           {!collapsed && (
             <div style={{ whiteSpace: 'nowrap', overflow: 'hidden' }}>
-              <div style={{ fontWeight: 700, fontSize: 15, color: c.navy, lineHeight: '1.2' }}>AX Components</div>
+              <div style={{ fontWeight: 700, fontSize: 15, color: c.navy, lineHeight: '1.2' }}>Patterns</div>
               <div style={{ fontSize: 11, color: c.gray120, lineHeight: '1.3' }}>PORTABLE KIT</div>
             </div>
           )}
@@ -489,17 +507,23 @@ export const App: React.FC = () => {
         {activePage === 'design-systems-illustrations' && (
           <IllustrationShowcase searchQuery={illustSearch} onSearchChange={setIllustSearch} />
         )}
-        {activePage === 'prefab-components' && (
+        {activePage === 'patterns' && (
           <CurrentScreen activePage="components" />
+        )}
+        {activePage === 'components' && (
+          <ComponentsShowcase />
         )}
         {activePage === 'blueprint' && (
           <ScreensShowcase />
         )}
-        {activePage === 'workflows' && (
+        {activePage === 'workflows-canvas' && (
+          <WorkflowsShowcase />
+        )}
+        {activePage === 'workflows-registry' && (
           <ComingSoon
-            title="Workflows"
-            description="Miniapp workflows from 1.0 and MyWalmart 2.0 — create an action card and an accompanying workflow when the user hits 'Get Started' from anywhere in the app."
-            icon="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"
+            title="Workflow Registry"
+            description="Browse, search, and manage published workflow templates. Share reusable workflows across teams and projects."
+            icon="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"
           />
         )}
         {activePage === 'sandbox-qa' && (

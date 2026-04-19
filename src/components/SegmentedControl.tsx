@@ -1,7 +1,7 @@
 /**
  * Segmented Controls — extracted from CurrentScreen.tsx
  * LdSegmented (LD 3.5 pill-toggle) + AxSegmentedControl (AX bordered)
- * Figma node 202:367666
+ *
  */
 
 import React from 'react';

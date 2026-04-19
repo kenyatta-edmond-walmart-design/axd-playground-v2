@@ -6,11 +6,12 @@
 
 import React, { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { MegaNav } from './MegaNavScenario';
+import { MegaNav } from '../../screens/MegaNav';
 // ⚠️ LOCKED — Base always uses AppHeader (AX App Header). See AGENTS.md §Base Header Rule.
 // ⚠️ LOCKED — Base always uses ClockingWidget (AX Clocking Widget). See AGENTS.md §Base Clocking Widget Rule.
-import { AppHeader, AssociateAvatar, ChatIcon, SectionHeader, ClockingWidget, ActionListItem, Attribute, Insight, LdButton, Tag, LdLocationIcon, LdUserIcon16, LdClockIcon16, Card, AxBottomNav, StarFillIcon, AxCalendarIcon, YourTeamIcon } from '../../components';
+import { AppHeader, AssociateAvatar, ChatIcon, SectionHeader, ClockingWidget, ActionListItem, Attribute, Insight, LdButton, Tag, LdLocationIcon, LdUserIcon16, LdClockIcon16, Card, AxBottomNav, BulletListIcon, AxCalendarIcon, YourTeamIcon } from '../../components';
 import { color, font, spacing } from '../bridgeTokens';
+
 
 
 // ─── Your actions widget ─────────────────────────────────────────────────────
@@ -32,9 +33,9 @@ const ttk = StyleSheet.create({
 
 // ─── AX Bottom Nav items ──────────────────────────────────────────────────────
 const AX_NAV_ITEMS = [
-  { key: 'foryou',  label: 'For you',       icon: StarFillIcon },
-  { key: 'plan',    label: "Today's plan",  icon: AxCalendarIcon },
-  { key: 'team',    label: 'My team',       icon: YourTeamIcon },
+  { key: 'foryou',  label: 'For You',       icon: BulletListIcon },
+  { key: 'plan',    label: "Today's Plan",  icon: AxCalendarIcon },
+  { key: 'team',    label: 'My Team',       icon: YourTeamIcon },
 ];
 
 // ─── Main Scenario ────────────────────────────────────────────────────────────
@@ -42,8 +43,7 @@ export const MWHomeScenario: React.FC<{ onNavigate?: (screen: string) => void }>
   const [navOpen, setNavOpen] = useState(false);
 
   return (
-    <View style={{ flex: 1, backgroundColor: color.bgSurface }}>
-      <MegaNav visible={navOpen} onClose={() => setNavOpen(false)} onNavigate={onNavigate} />
+    <View style={{ flex: 1, backgroundColor: color.bgSurface, position: 'relative' as const }}>
       {/* ⚠️ LOCKED — See AGENTS.md §Base Header Rule. Do not replace this component. */}
       <AppHeader
         headerTitle="For You"
@@ -222,6 +222,7 @@ export const MWHomeScenario: React.FC<{ onNavigate?: (screen: string) => void }>
         <View style={{ height: spacing.lg }} />
       </ScrollView>
       <AxBottomNav items={AX_NAV_ITEMS} activeItem="foryou" fab />
+      <MegaNav visible={navOpen} onClose={() => setNavOpen(false)} onNavigate={onNavigate} />
     </View>
   );
 };

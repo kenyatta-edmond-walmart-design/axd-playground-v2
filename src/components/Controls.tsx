@@ -47,27 +47,65 @@ export const AssistantButton: React.FC<{ onPress?: () => void; size?: number }> 
 };
 
 // ── LdButton ─────────────────────────────────────────────────────────────────
-export const LdButton: React.FC<{ children: string; variant?: 'primary' | 'secondary' | 'tertiary'; size?: 'small' | 'medium' | 'large'; isFullWidth?: boolean; onPress?: () => void }> = ({
-  children, variant = 'primary', size = 'medium', isFullWidth = false, onPress,
+export const LdButton: React.FC<{ children: string; variant?: 'primary' | 'secondary' | 'tertiary' | 'destructive'; size?: 'small' | 'medium' | 'large'; isFullWidth?: boolean; disabled?: boolean; onPress?: () => void }> = ({
+  children, variant = 'primary', size = 'medium', isFullWidth = false, disabled = false, onPress,
 }) => {
   const isPrimary = variant === 'primary';
   const isSecondary = variant === 'secondary';
+  const isDestructive = variant === 'destructive';
   const height = size === 'small' ? 32 : size === 'medium' ? 40 : 48;
   const fontSize = size === 'small' ? 14 : 16;
+
+  const bg = disabled
+    ? (isPrimary || isDestructive ? '#C4C5C7' : 'transparent')
+    : isPrimary ? c.blue100
+    : isDestructive ? '#DE1C24'
+    : 'transparent';
+  const fg = disabled
+    ? (isPrimary || isDestructive ? c.white : '#C4C5C7')
+    : (isPrimary || isDestructive) ? c.white : c.gray160;
+  const showBorder = isSecondary || (disabled && !isPrimary && !isDestructive);
+  const borderColor = disabled
+    ? '#C4C5C7'
+    : isSecondary ? c.gray160 : 'transparent';
+
   return (
     <TouchableOpacity
-      onPress={onPress}
+      onPress={disabled ? undefined : onPress}
+      activeOpacity={disabled ? 1 : 0.7}
       style={{
         height, borderRadius: 20,
-        backgroundColor: isPrimary ? c.blue100 : 'transparent',
-        borderWidth: isSecondary ? 1.5 : 0,
-        borderColor: isSecondary ? c.gray160 : 'transparent',
+        backgroundColor: bg,
+        borderWidth: showBorder ? 1.5 : 0,
+        borderColor,
         alignItems: 'center', justifyContent: 'center',
         paddingHorizontal: sp._300,
         width: isFullWidth ? '100%' : undefined,
       }}
     >
-      <Text style={{ fontSize, fontWeight: '700', color: isPrimary ? c.white : c.gray160, fontFamily: 'EverydaySans, system-ui, sans-serif' }}>{children}</Text>
+      <Text style={{ fontSize, fontWeight: '700', color: fg, fontFamily: 'EverydaySans, system-ui, sans-serif' }}>{children}</Text>
+    </TouchableOpacity>
+  );
+};
+
+// ── LdLinkButton ────────────────────────────────────────────────────────────
+export const LdLinkButton: React.FC<{ children: string; size?: 'small' | 'medium' | 'large'; disabled?: boolean; onPress?: () => void }> = ({
+  children, size = 'medium', disabled = false, onPress,
+}) => {
+  const fontSize = size === 'small' ? 14 : size === 'medium' ? 16 : 18;
+  const lineHeight = size === 'small' ? 20 : size === 'medium' ? 24 : 28;
+  const fg = disabled ? '#C4C5C7' : '#2E2F32';
+
+  return (
+    <TouchableOpacity
+      onPress={disabled ? undefined : onPress}
+      activeOpacity={disabled ? 1 : 0.7}
+    >
+      <Text style={{
+        fontSize, lineHeight, fontWeight: '400', color: fg,
+        fontFamily: 'EverydaySans, system-ui, sans-serif',
+        textDecorationLine: 'underline',
+      }}>{children}</Text>
     </TouchableOpacity>
   );
 };

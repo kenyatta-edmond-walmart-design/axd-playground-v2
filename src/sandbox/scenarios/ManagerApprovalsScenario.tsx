@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { NavHeader, BottomFab } from '../../components';
+import { AppHeader, BottomFab } from '../../components';
 import { Button } from '../../components/Button';
 import { color, font, shadow, spacing, radius } from '../bridgeTokens';
 
@@ -49,7 +49,7 @@ const tc = StyleSheet.create({
 
 export const ManagerApprovalsScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={{ flex: 1, backgroundColor: color.bgPage }}>
-    <NavHeader title="Manager Approvals" onBack={onBack} variant="back" iconSize={32} />
+    <AppHeader headerTitle="Manager Approvals" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }} />
     <ScrollView
       style={{ flex: 1 }}
       contentContainerStyle={{ paddingVertical: spacing.lg, gap: spacing.lg, alignItems: 'center', paddingBottom: 80 }}

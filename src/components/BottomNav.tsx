@@ -1,7 +1,7 @@
 /**
  * Bottom Navigation Components — extracted from CurrentScreen.tsx
  * BottomNav (LD), AxBottomNav (AX), AxFloatingFab
- * Figma node 26618:250386
+ *
  */
 
 import React from 'react';

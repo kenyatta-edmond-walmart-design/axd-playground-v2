@@ -13,6 +13,7 @@ import { View, Text, Image, TouchableOpacity, ScrollView, StyleSheet } from 'rea
 // ── Real components from the showcase ──────────────────────────────────────────
 import { AxAppHeader, AssociateAvatar } from './AxAppHeader';
 import { ClockingWidget } from '../components/ClockingWidget';
+import { StepScenario } from '../sandbox/scenarios/StepScenario';
 import { TEAM_ILLUSTRATION_SVGS } from './teamIllustrationData';
 import { GOAL_ILLUSTRATION_SVGS } from './goalIllustrationData';
 // ── Prefab components — used in ForYouScreen for 1:1 match with component library ──
@@ -99,7 +100,7 @@ const FACILITY_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" he
 const facilityIconUri = `data:image/svg+xml,${encodeURIComponent(FACILITY_ICON_SVG)}`;
 
 // =============================================================================
-// [AX] TEAM SWITCHER — Figma node 202:361764
+// [AX] TEAM SWITCHER
 // =============================================================================
 // Interactive: navy pill trigger opens "Update team" bottom sheet with
 // search bar, team cards organized by category, Cancel/Apply footer.
@@ -390,7 +391,7 @@ const AssistantButton: React.FC<{ onPress?: () => void; size?: number }> = ({ on
 );
 
 // =============================================================================
-// [AX] INSIGHT — exact match from CurrentScreen.tsx (Figma node 19376:96628)
+// [AX] INSIGHT — exact match from CurrentScreen.tsx
 // =============================================================================
 
 const Insight: React.FC<{ message: string; variant: 'intelligence-informed' | 'non-intelligent'; buttonTitle?: string; onButtonPress?: () => void }> = ({ message, variant, buttonTitle, onButtonPress }) => {
@@ -788,9 +789,9 @@ const ForYouScreen: React.FC = () => {
       <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
         <AxBottomNav
           items={[
-            { key: 'foryou', label: 'For you', icon: StarFillIcon },
-            { key: 'plan', label: "Today's plan", icon: AxCalendarIcon },
-            { key: 'team', label: 'My team', icon: YourTeamIcon },
+            { key: 'foryou', label: 'For You', icon: BulletListIcon },
+            { key: 'plan', label: "Today's Plan", icon: AxCalendarIcon },
+            { key: 'team', label: 'My Team', icon: YourTeamIcon },
           ]}
           activeItem={activeTab}
           onTabPress={setActiveTab}
@@ -866,12 +867,12 @@ const GoalIllustration: React.FC<{ type: string; size?: number }> = ({ type, siz
 };
 
 // =============================================================================
-// [AX] SEGMENTED CONTROL GROUP — Figma node 202:367666
+// [AX] SEGMENTED CONTROL GROUP
 // Production: AxSegmentedControl from @walmart/ax-components
 // Copied verbatim from CurrentScreen.tsx (library-first, Rule 14)
 // =============================================================================
 
-// AX Segmented Control Group — bordered button-group style (Figma node 202:367666)
+// AX Segmented Control Group — bordered button-group style
 const AxSegmentedControl: React.FC<{
   segments: string[];
   selectedIndex: number;
@@ -1452,9 +1453,9 @@ const TodaysPlanScreen: React.FC = () => {
       <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 50 } as any}>
         <AxBottomNav
           items={[
-            { key: 'foryou', label: 'For you', icon: BulletListIcon },
-            { key: 'plan', label: "Today's plan", icon: AxCalendarIcon },
-            { key: 'team', label: 'Your team', icon: YourTeamIcon },
+            { key: 'foryou', label: 'For You', icon: BulletListIcon },
+            { key: 'plan', label: "Today's Plan", icon: AxCalendarIcon },
+            { key: 'team', label: 'My Team', icon: YourTeamIcon },
           ]}
           activeItem={activeTab}
           onTabPress={setActiveTab}
@@ -1474,7 +1475,7 @@ const TodaysPlanScreen: React.FC = () => {
 };
 
 // =============================================================================
-// "YOUR TEAM" SCREEN COMPOSITION — Figma node 257:833475
+// "YOUR TEAM" SCREEN COMPOSITION
 // Components: [AX] App Header, [AX] AssociateAvatar, [AX] Team Switcher,
 //   [AX] Widget Header, [AX] Metric Group (OutcomeMetricCard), [LD 3.5] Alert,
 //   [AX] Bottom Nav
@@ -1706,24 +1707,35 @@ interface ScreenEntry {
 const SCREEN_ENTRIES: ScreenEntry[] = [
   {
     id: 'for-you',
-    title: 'For You — Home',
+    title: 'For You',
     description: 'The primary landing screen for MyWalmart associates. Combines the blue app header, clocking widget with illustration, AI-powered action list with Sidekick assignments, floating Squiggly FAB, and 3-tab bottom navigation. This is the screen associates see after clocking in.',
     figmaNode: '1:30366',
     component: <ForYouScreen />,
   },
   {
     id: 'todays-plan',
-    title: "Today's Plan — TL+ Total Store",
+    title: "Today's Plan",
     description: 'The store-level planning view for Team Leads and above. Four sections: (1) Today\'s Summary with outcome metrics and store insights, (2) Today\'s Freight showing warehouse/DSD truck arrivals, (3) Track Progress with segmented "View by work/associates" and 19 shift goal items with progress indicators, (4) Additional Work with 9 discretionary tasks. This is the operational command center TLs use throughout their shift.',
     figmaNode: '204:35395',
     component: <TodaysPlanScreen />,
   },
   {
     id: 'your-team',
-    title: 'Your Team — TL+ Look Ahead',
+    title: 'Your Team',
     description: 'The team management view for Team Leads and above. Six widget sections on a gray-subtle background: (1) Celebrations with birthday/anniversary avatar groups and count badge, (2) Roster metrics (filled, open, pending), (3) Scheduling metrics (coverage, gaps), (4) Time off requests (pending, approved), (5) Learning metrics with overdue alert, (6) Associate feedback with action alert. Each widget has a chevron trailing action for drill-down.',
     figmaNode: '257:833475',
     component: <YourTeamScreen />,
+  },
+  {
+    id: 'step',
+    title: 'Step',
+    description: 'Default build template for step/flow screens. Combines the AX App Header with sub-screen back navigation and a pinned button group footer (primary + secondary actions). Use this as the starting point for any guided task or multi-step flow.',
+    figmaNode: '',
+    component: (
+      <View style={{ width: 440, height: 932, overflow: 'hidden', borderRadius: 40 }}>
+        <StepScenario />
+      </View>
+    ),
   },
 ];
 
@@ -1767,6 +1779,11 @@ const SCREEN_COMPONENTS: Record<string, { lib: string; name: string; desc: strin
     { lib: 'LD', name: 'Alert', desc: 'Info/error alerts for overdue learning and associate feedback' },
     { lib: 'LD', name: 'Divider', desc: 'Section separators within widgets' },
   ],
+  'step': [
+    { lib: 'AX', name: 'App Header (sub-screen)', desc: 'Blue topnav with back arrow for drill-down flows' },
+    { lib: 'LD', name: 'Button (primary)', desc: 'Full-flex blue CTA — Continue action' },
+    { lib: 'LD', name: 'Button (secondary)', desc: 'Full-flex bordered — Back action' },
+  ],
 };
 
 // Per-screen token palettes
@@ -1804,6 +1821,12 @@ const SCREEN_TOKENS: Record<string, { name: string; hex: string }[]> = {
     { name: 'Gray 5', hex: '#F8F8F8' },
     { name: 'White', hex: '#FFFFFF' },
   ],
+  'step': [
+    { name: 'Blue 100', hex: '#0053E2' },
+    { name: 'Gray 160', hex: '#2E2F32' },
+    { name: 'Gray 30', hex: '#E3E4E5' },
+    { name: 'White', hex: '#FFFFFF' },
+  ],
 };
 
 export const ScreensShowcase: React.FC<ScreensShowcaseProps> = ({ searchQuery = '' }) => {
@@ -1815,7 +1838,7 @@ export const ScreensShowcase: React.FC<ScreensShowcaseProps> = ({ searchQuery = 
     <View style={{ flex: 1 }}>
       {/* Page Header */}
       <View style={{ paddingHorizontal: 48, paddingTop: 48, paddingBottom: 24 }}>
-        <Text style={{ fontSize: 38, fontWeight: '700', color: c.gray160, lineHeight: 46, fontFamily: font }}>Cookbook</Text>
+        <Text style={{ fontSize: 38, fontWeight: '700', color: c.gray160, lineHeight: 46, fontFamily: font }}>Blueprint</Text>
         <Text style={{ fontSize: 16, color: c.gray120, marginTop: 8, maxWidth: 700, lineHeight: 26, fontFamily: font }}>
           Full composed screens showing how AX components, LD primitives, icons, colors, and illustrations come together into real app experiences.
         </Text>
@@ -1827,7 +1850,7 @@ export const ScreensShowcase: React.FC<ScreensShowcaseProps> = ({ searchQuery = 
           {/* Section divider per recipe */}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginHorizontal: 48, marginTop: idx === 0 ? 48 : 64, marginBottom: 24 } as any}>
             <Text style={{ fontSize: 20, fontWeight: '700', color: c.gray160, fontFamily: font }}>
-              Recipe — {screen.title.split(' — ')[0]}
+              {screen.title}
             </Text>
             <View style={{ backgroundColor: c.blue10, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2 }}>
               <Text style={{ fontSize: 12, fontWeight: '700', color: c.blue100, fontFamily: font }}>1</Text>
@@ -1858,9 +1881,9 @@ export const ScreensShowcase: React.FC<ScreensShowcaseProps> = ({ searchQuery = 
                   {screen.description}
                 </Text>
 
-                {/* Components recipe breakdown */}
+                {/* Patterns breakdown */}
                 <Text style={{ fontSize: 13, fontWeight: '700', color: c.gray160, fontFamily: font, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 12 }}>
-                  Components recipe
+                  Patterns
                 </Text>
                 <View style={{ gap: 6 }}>
                   {(SCREEN_COMPONENTS[screen.id] || []).map((item, i) => (

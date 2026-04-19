@@ -6,16 +6,10 @@
 
 import React from 'react';
 import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
-import { NavHeader, BottomFab, SectionHeader } from '../../components';
+import { AppHeader, BottomFab, SectionHeader, HelpCircleIcon } from '../../components';
 import { Button } from '../../components/Button';
 import { color, font, spacing, radius, shadow } from '../bridgeTokens';
 
-const HelpIcon: React.FC = () => (
-  <Text style={helpIconStyle.text}>?</Text>
-);
-const helpIconStyle = StyleSheet.create({
-  text: { color: color.textOnDark, fontSize: font.size.xl, fontFamily: font.family.sans, fontWeight: font.weight.bold, width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderColor: color.textOnDark, textAlign: 'center', lineHeight: 22 },
-});
 
 const CARD_COLORS = [
   { bg: '#CCDFEF', icon: '📋' },
@@ -171,7 +165,7 @@ const lp = StyleSheet.create({
 
 export const PriceChangesScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={s.root}>
-    <NavHeader title="Price Changes" onBack={onBack} variant="back" rightIcons={[{ icon: <HelpIcon />, label: 'Help' }]} />
+    <AppHeader headerTitle="Price Changes" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }} headerRight={[{ icon: <HelpCircleIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Help' }]} />
     <ScrollView style={s.scroll} contentContainerStyle={s.content}>
       <SectionHeader title="Price Change Actions" />
       <ActionCardsGrid />

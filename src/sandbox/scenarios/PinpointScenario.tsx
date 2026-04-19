@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { NavHeader, BottomFab } from '../../components';
+import { AppHeader, BottomFab, SettingsIcon } from '../../components';
 import { ProgressBar } from '../../components/ProgressBar';
 import { color, font, spacing } from '../bridgeTokens';
 
@@ -83,12 +83,8 @@ const dr = StyleSheet.create({
 
 export const PinpointScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={{ flex: 1, backgroundColor: color.bgPage }}>
-    <NavHeader
-      title="Pinpoint"
-      onBack={onBack}
-      variant="back"
-      rightIcons={[{ icon: <Text style={{ color: color.textOnDark, fontSize: 18 }}>⚙️</Text> }]}
-      iconSize={32}
+    <AppHeader headerTitle="Pinpoint" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }}
+      headerRight={[{ icon: <SettingsIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Settings' }]}
     />
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 80 }}>
       <ProgressHeader />

@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { NavHeader, BottomFab, SectionHeader, Tag } from '../../components';
+import { AppHeader, BottomFab, SectionHeader, Tag } from '../../components';
 import { ProgressBar } from '../../components/ProgressBar';
 import { color, font, spacing, radius, shadow } from '../bridgeTokens';
 
@@ -79,7 +79,7 @@ const zr = StyleSheet.create({
 
 export const TopstockScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={s.root}>
-    <NavHeader title="Topstock" onBack={onBack} variant="back" />
+    <AppHeader headerTitle="Topstock" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }} />
     <ScrollView style={s.scroll} contentContainerStyle={s.content}>
       <SectionHeader title="Aisles by category" description="Work priority aisles daily and work all aisles at least once within the scheduled time frame." />
       {CATEGORIES.map((cat, i) => <CategoryCardComponent key={i} item={cat} />)}

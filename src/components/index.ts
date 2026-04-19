@@ -13,8 +13,11 @@ export {
   HomeIcon, CalendarIcon, CheckCircleIcon, CheckCircleFillIcon,
   GridIcon, UserIcon, BellIcon, ClockIcon, StarIcon, StarFillIcon,
   MenuIcon, ArrowRightIcon, SearchSvg,
+  PlusIcon, PrintIcon, SettingsIcon, BoltIcon, LocationPinIcon, HelpCircleIcon,
   LdLocationIcon, LdUserIcon16, LdClockIcon16, LdTagIcon,
-  BulletListIcon, AxCalendarIcon, YourTeamIcon,
+  LdSearchIcon, LdBarcodeIcon, LdNoteIcon, LdBoxIcon, LdReceiptIcon,
+  LdFacilityIcon, LdSignOutIcon, LdLinkExternalIcon, AxAssociateIcon,
+  BulletListIcon, AxCalendarIcon, ChevronLeftIcon, CloseIcon, YourTeamIcon,
 } from './icons';
 
 // ── SVG Assets ────────────────────────────────────────────────────────────────
@@ -40,7 +43,7 @@ export type { BottomSheetProps, SuccessBottomSheetProps } from './BottomSheet';
 
 export { LdSegmented, AxSegmentedControl } from './SegmentedControl';
 
-export { Insight, AssistantButton, LdButton, LdAlert } from './Controls';
+export { Insight, AssistantButton, LdButton, LdLinkButton, LdAlert } from './Controls';
 
 export { ActionListItem, GoalListItem, ListItemSkeleton } from './ListItems';
 

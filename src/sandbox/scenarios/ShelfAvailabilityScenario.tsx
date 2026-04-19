@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { NavHeader } from '../../components';
+import { AppHeader } from '../../components';
 import { color, font, spacing, radius } from '../bridgeTokens';
 
 interface DeptRow { name: string; outs: number; }
@@ -73,7 +73,7 @@ const bb = StyleSheet.create({
 
 export const ShelfAvailabilityScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={s.root}>
-    <NavHeader title="Shelf Availability" onBack={onBack} />
+    <AppHeader headerTitle="Shelf Availability" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }} />
     <DateBar />
     <ColumnHeaders />
     <ScrollView style={s.scroll}>

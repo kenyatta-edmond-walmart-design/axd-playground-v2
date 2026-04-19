@@ -1,6 +1,6 @@
 /**
  * [AX] Today's Freight Widget — extracted from CurrentScreen.tsx
- * Figma node 202:361760
+ *
  */
 
 import React from 'react';

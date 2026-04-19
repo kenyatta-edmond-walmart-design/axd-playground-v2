@@ -1,6 +1,6 @@
 /**
  * [AX] AssociateAvatar + TimeChip — extracted from CurrentScreen.tsx
- * Figma node 17898:206736
+ *
  */
 
 import React from 'react';

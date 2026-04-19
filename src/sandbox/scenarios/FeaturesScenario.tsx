@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { NavHeader, SectionHeader } from '../../components';
+import { AppHeader, SectionHeader, PlusIcon, PrintIcon } from '../../components';
 import { color, font, shadow, spacing, radius } from '../bridgeTokens';
 
 const DataTile: React.FC<{ value: string | number; label: string; isAlert?: boolean }> = ({ value, label, isAlert }) => (
@@ -80,15 +80,11 @@ const bb = StyleSheet.create({
 
 export const FeaturesScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={{ flex: 1, backgroundColor: color.bgPage }}>
-    <NavHeader
-      title="Features"
-      onBack={onBack}
-      variant="back"
-      rightIcons={[
-        { icon: <Text style={{ color: color.textOnDark, fontSize: 18 }}>＋</Text> },
-        { icon: <Text style={{ color: color.textOnDark, fontSize: 18 }}>🖨️</Text> },
+    <AppHeader headerTitle="Features" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }}
+      headerRight={[
+        { icon: <PlusIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Add' },
+        { icon: <PrintIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Print' },
       ]}
-      iconSize={32}
     />
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 140 }}>
       <SectionHeader title="Needs attention" titleSize={16} rightAction={{ label: 'View all' }} paddingBottom={8} />

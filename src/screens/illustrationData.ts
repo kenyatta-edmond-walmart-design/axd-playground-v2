@@ -1,4 +1,4 @@
-// Auto-generated illustration data URIs from Figma node 18873:26239
+// Auto-generated illustration data URIs
 // Source SVGs stored in: LD Kit/assets/illustrations/
 
 export const ILLUST_SVGS: Record<string, string> = {

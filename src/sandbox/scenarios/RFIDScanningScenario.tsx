@@ -5,19 +5,10 @@
 
 import React from 'react';
 import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
-import { NavHeader, BottomFab, Tag } from '../../components';
+import { AppHeader, BottomFab, Tag, BoltIcon, HelpCircleIcon } from '../../components';
 import { ProgressBar } from '../../components/ProgressBar';
 import { color, font, spacing, radius, shadow } from '../bridgeTokens';
 
-const HelpIcon: React.FC = () => (
-  <View style={helpStyles.circle}>
-    <Text style={helpStyles.q}>?</Text>
-  </View>
-);
-const helpStyles = StyleSheet.create({
-  circle: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, borderColor: color.textOnDark, justifyContent: 'center', alignItems: 'center' },
-  q: { color: color.textOnDark, fontSize: 13, fontFamily: font.family.sans, fontWeight: font.weight.bold, lineHeight: 16 },
-});
 
 interface BusinessUnit { name: string; tag: string; progress: string; detail?: string; }
 interface ScanStat { value: string; label: string; sub: string; percent: number; }
@@ -235,13 +226,10 @@ const mt = StyleSheet.create({
 
 export const RFIDScanningScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={s.root}>
-    <NavHeader
-      title="RFID scanning"
-      onBack={onBack}
-      variant="back"
-      rightIcons={[
-        { icon: <Text style={{ color: color.textOnDark, fontSize: font.size.xl }}>⚡</Text> },
-        { icon: <HelpIcon /> },
+    <AppHeader headerTitle="RFID scanning" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }}
+      headerRight={[
+        { icon: <BoltIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Quick Action' },
+        { icon: <HelpCircleIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Help' },
       ]}
     />
     <ScrollView style={s.scroll} contentContainerStyle={s.content}>

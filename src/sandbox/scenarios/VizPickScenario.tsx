@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { NavHeader, BottomFab } from '../../components';
+import { AppHeader, BottomFab, LocationPinIcon, PrintIcon } from '../../components';
 import { Button } from '../../components/Button';
 import { color, font, spacing, radius, shadow } from '../bridgeTokens';
 
@@ -87,8 +87,8 @@ const mt = StyleSheet.create({
 
 export const VizPickScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={s.root}>
-    <NavHeader title="VizPick" onBack={onBack} variant="back"
-      rightIcons={[{ icon: <Text style={{ fontSize: 18 }}>📍</Text> }, { icon: <Text style={{ fontSize: 18 }}>🖨</Text> }]}
+    <AppHeader headerTitle="VizPick" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }}
+      headerRight={[{ icon: <LocationPinIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Location' }, { icon: <PrintIcon color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Print' }]}
     />
     <ScrollView style={s.scroll} contentContainerStyle={s.content}>
       <View style={{ height: spacing.lg }} />

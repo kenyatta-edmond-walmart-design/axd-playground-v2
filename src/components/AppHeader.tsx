@@ -1,5 +1,5 @@
 /**
- * [AX] App Header — Figma node 180:235725
+ * [AX] App Header
  * ─────────────────────────────────────────────────────────────────────
  * Pixel-accurate iOS app header with:
  *   - Device status bar (Dynamic Island, time, signal/wifi/battery)
@@ -50,6 +50,14 @@ const SvgIconInline: React.FC<{ d: string; color?: string; size?: number; viewBo
 
 const MenuIcon: React.FC<IconProps> = ({ color, size }) => (
   <SvgIconInline color={color} size={size} d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+);
+
+const BackIcon: React.FC<IconProps> = ({ color, size = 28 }) => (
+  <SvgIconInline color={color} size={size} d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+);
+
+const CloseIcon: React.FC<IconProps> = ({ color, size = 24 }) => (
+  <SvgIconInline color={color} size={size} d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
 );
 
 export const ChatIcon: React.FC<IconProps> = ({ color, size }) => (
@@ -119,11 +127,18 @@ export const AxAppHeader: React.FC<AppHeaderProps> = ({
   const renderLeftAction = () => {
     if (headerLeft && React.isValidElement(headerLeft)) return headerLeft;
     const config = headerLeft as ActionConfig | undefined;
+    // Auto-select default icon based on variant
+    const defaultIcon = variant === 'subScreen'
+      ? <BackIcon color={ldColors.white} size={28} />
+      : variant === 'overlayScreen'
+        ? <CloseIcon color={ldColors.white} size={24} />
+        : <MenuIcon color={ldColors.white} size={24} />;
+    const defaultLabel = variant === 'subScreen' ? 'Back' : variant === 'overlayScreen' ? 'Close' : 'Navigation Menu';
     return (
       <IconButton
-        icon={config?.icon || <MenuIcon color={ldColors.white} size={24} />}
+        icon={config?.icon || defaultIcon}
         onPress={config?.onPress || (() => {})}
-        accessibilityLabel={config?.accessibilityLabel || 'Navigation Menu'}
+        accessibilityLabel={config?.accessibilityLabel || defaultLabel}
       />
     );
   };

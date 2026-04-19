@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { NavHeader, BottomFab } from '../../components';
+import { AppHeader, BottomFab, SearchSvg } from '../../components';
 import { color, font, spacing, radius } from '../bridgeTokens';
 
 interface AisleItem { title: string; subtitle?: string; count: number; }
@@ -154,12 +154,8 @@ const za = StyleSheet.create({
 
 export const AisleLocationScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={{ flex: 1, backgroundColor: color.bgPage }}>
-    <NavHeader
-      title="Aisle Location"
-      onBack={onBack}
-      variant="back"
-      rightIcons={[{ icon: <Text style={{ color: color.textOnDark, fontSize: 18 }}>🔍</Text>, label: 'Search' }]}
-      iconSize={32}
+    <AppHeader headerTitle="Aisle Location" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }}
+      headerRight={[{ icon: <SearchSvg color="#FFFFFF" size={20} />, onPress: () => {}, accessibilityLabel: 'Search' }]}
     />
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 80 }}>
       <StatusCard />

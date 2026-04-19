@@ -1,5 +1,5 @@
 /**
- * [AX] Clocking Widget — Figma node 18411:4560
+ * [AX] Clocking Widget
  * Preview approximation — production code uses ClockingWidget from @walmart/ax-components
  *
  * Production import:
@@ -47,7 +47,7 @@ const cwUtensilsBtnUri = enc(CW_UTENSILS_SVG);
 const cwMoreUri = enc(CW_MORE_SVG);
 
 // =============================================================================
-// TA / TL / Salaried ILLUSTRATION — Figma node 18873:26293
+// TA / TL / Salaried ILLUSTRATION
 // =============================================================================
 
 const CW_ILLUST = {

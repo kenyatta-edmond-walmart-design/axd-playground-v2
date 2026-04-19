@@ -20,10 +20,10 @@ import { ColorsShowcase, PALETTES, TOTAL_TOKENS } from './ColorsShowcase';
 import { ScreensShowcase, SCREEN_COUNT } from './ScreensShowcase';
 import { TypographyShowcase } from './TypographyShowcase';
 
-// ── [AX] App Header component (Figma node 180:235725) ───────────────────────
-import { AxAppHeaderDemo, AxAppHeader } from './AxAppHeader';
+// ── [AX] App Header component ───────────────────────────────────────────────
+import { AxAppHeaderDemo, AxAppHeader, AxAppHeaderVariantsDemo } from './AxAppHeader';
 
-// ── [AX] MegaNav — slide-in drawer (Figma node 123:11999) ──────────────────
+// ── [AX] MegaNav — slide-in drawer ─────────────────────────────────────────
 import { MegaNav } from './MegaNav';
 
 // ── Team & Goal Illustration data ───────────────────────────────────────────
@@ -86,10 +86,10 @@ interface Section { id: string; title: string; entries: CardEntry[]; }
 const useSections = (): Section[] => {
   return [
     {
-      id: 'figma', title: 'For You',
+      id: 'figma', title: 'App Header',
       entries: [
         {
-          id: 'ax-app-header', title: '[AX] App Header', description: 'Figma node 180:235725. Blue topnav with MenuIcon, Heading large, trailing ChatIcon + AssociateAvatar (40px, clock-in dot). Sourced from allspark Header.tsx + AssociateAvatar.tsx.',
+          id: 'ax-app-header', title: '[AX] App Header', description: 'Blue topnav with MenuIcon, Heading large, trailing ChatIcon + AssociateAvatar (40px, clock-in dot). Sourced from allspark Header.tsx + AssociateAvatar.tsx.',
           preview: (
             <View style={{ borderRadius: 8, overflow: 'hidden' }}>
               <AxAppHeaderDemo />
@@ -97,7 +97,16 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'clocking-widget', title: '[AX] Clocking Widget', description: 'Figma node 18411:4560. Full-width clocking status card with blue bg (#0053E2). 4 states: Clocked in (Start meal + Clock out + More), Clocked out (Clock in + View timecard), On meal (End meal + View timecard), Not scheduled (Clock in + View timecard). Shows role, schedule, meal break, store/WM week attributes with icons.',
+          id: 'ax-app-header-variants', title: '[AX] App Header Variants', description: '5 header variants: Hamburger (screen), Back on Blue (subScreen), Close on Blue (overlayScreen), Close on White (light overlayScreen with centered title), Back on White (light subScreen). Covers all navigation patterns across the AX app.',
+          wide: true,
+          preview: (
+            <View style={{ borderRadius: 8, overflow: 'hidden' }}>
+              <AxAppHeaderVariantsDemo />
+            </View>
+          ),
+        },
+        {
+          id: 'clocking-widget', title: '[AX] Clocking Widget', description: 'Full-width clocking status card with blue bg (#0053E2). 4 states: Clocked in (Start meal + Clock out + More), Clocked out (Clock in + View timecard), On meal (End meal + View timecard), Not scheduled (Clock in + View timecard). Shows role, schedule, meal break, store/WM week attributes with icons.',
           wide: true,
           preview: (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }}>
@@ -134,14 +143,14 @@ const useSections = (): Section[] => {
       id: 'todays-plan', title: "Today's Plan",
       entries: [
         {
-          id: 'team-switcher', title: '[AX] Team Switcher', description: 'Figma node 242:544. Navy pill trigger (team image + name + chevron) opens a full BottomSheet with: shift filter pills, search bar, "Your saved teams" (with Primary tag), and "All other teams" organized by category. Uses real team illustrations from teamIllustrationData.ts. Based on allspark TeamSwitcherFilter.',
+          id: 'team-switcher', title: '[AX] Team Switcher', description: 'Navy pill trigger (team image + name + chevron) opens a full BottomSheet with: shift filter pills, search bar, "Your saved teams" (with Primary tag), and "All other teams" organized by category. Uses real team illustrations from teamIllustrationData.ts. Based on allspark TeamSwitcherFilter.',
           wide: true,
           preview: (
             <TeamSwitcherDemo />
           ),
         },
         {
-          id: 'todays-freight', title: "[AX] Today's Freight", description: "Figma node 202:361760. Widget with WidgetHeader (heading/large + body/medium subtitle), Truck Goal Illustration (80px rounded), AttributeLarge rows (blue truck icon + bold value + description text), optional warning Alert, and full-width secondary Button.",
+          id: 'todays-freight', title: "[AX] Today's Freight", description: "Widget with WidgetHeader (heading/large + body/medium subtitle), Truck Goal Illustration (80px rounded), AttributeLarge rows (blue truck icon + bold value + description text), optional warning Alert, and full-width secondary Button.",
           preview: (
             <View style={{ gap: sp._200 }}>
               <View style={{ borderRadius: 8, overflow: 'hidden', backgroundColor: c.white }}>
@@ -198,7 +207,7 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'ax-bottom-nav', title: '[AX] Bottom Nav', description: 'Figma node 26618:250386. Full-spec bottom tab navigation with elevation/300 shadow, 5 equal tabs, home indicator bar (134×5px), and Squiggly FAB overlay (always present). Active tab: blue icon + bold label (#0053E2). Inactive: gray (#74767C). FAB can also float standalone without nav.',
+          id: 'ax-bottom-nav', title: '[AX] Bottom Nav', description: 'Full-spec bottom tab navigation with elevation/300 shadow, 5 equal tabs, home indicator bar (134×5px), and Squiggly FAB overlay (always present). Active tab: blue icon + bold label (#0053E2). Inactive: gray (#74767C). FAB can also float standalone without nav.',
           wide: true,
           preview: (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
@@ -289,7 +298,7 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'ax-segmented-control', title: '[AX] Segmented Control Group', description: 'Figma node 202:367666. Bordered button-group style segmented control. Selected: 2px border + bold text. Unselected: 1px border + regular text. Supports 2–4 segments. Min touch target 44px.',
+          id: 'ax-segmented-control', title: '[AX] Segmented Control Group', description: 'Bordered button-group style segmented control. Selected: 2px border + bold text. Unselected: 1px border + regular text. Supports 2–4 segments. Min touch target 44px.',
           preview: (() => {
             const AxSegDemo = () => {
               const [idx2, setIdx2] = React.useState(0);
@@ -343,7 +352,7 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'associate-avatar', title: '[AX] AssociateAvatar', description: 'Figma node 17898:206736. Circular avatar with photo, initials, or placeholder. Sizes: Large (64px), Small (40px). Clock status dot: 12px ring with 8px green (clocked-in) or gray outline (clocked-out). Roles: associate, lead, area-manager, store-manager, human-resources, market-manager, placeholder.',
+          id: 'associate-avatar', title: '[AX] AssociateAvatar', description: 'Circular avatar with photo, initials, or placeholder. Sizes: Large (64px), Small (40px). Clock status dot: 12px ring with 8px green (clocked-in) or gray outline (clocked-out). Roles: associate, lead, area-manager, store-manager, human-resources, market-manager, placeholder.',
           preview: (
             <View style={{ gap: sp._200 }}>
               {/* Row 1: Photo + Initials + Placeholder — Large */}
@@ -370,7 +379,7 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'mega-nav', title: '[AX] Mega Nav', description: 'Figma node 123:11999. Slide-in navigation drawer from left edge. Navy quick-action bar (Time clock, Ask Sam, Scan item, Notes), two-column body: left icon rail (Me, Inventory, Checkout & returns, Facility management, GIF link, Sign out) + right scrollable menu. Animated slide + scrim overlay. Tap menu button in header to open.',
+          id: 'mega-nav', title: '[AX] Mega Nav', description: 'Slide-in navigation drawer from left edge. Navy quick-action bar (Time clock, Ask Sam, Scan item, Notes), two-column body: left icon rail (Me, Inventory, Checkout & returns, Facility management, GIF link, Sign out) + right scrollable menu. Animated slide + scrim overlay. Tap menu button in header to open.',
           wide: true,
           preview: (() => {
             const MegaNavDemo = () => {
@@ -478,7 +487,7 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'outcome-metric-card', title: '[AX] Outcome Metric Card', description: 'Figma node 229:17676. Composite card with SectionHeader, 3-column MetricGroup (value + unit + label + trend arrow), vertical LD Dividers, and full-width primary Button.',
+          id: 'outcome-metric-card', title: '[AX] Outcome Metric Card', description: 'Composite card with SectionHeader, 3-column MetricGroup (value + unit + label + trend arrow), vertical LD Dividers, and full-width primary Button.',
           preview: (
             <OutcomeMetricCard
               title="Outcome metrics"
@@ -492,7 +501,7 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'team-metric-card', title: '[AX] Team Metric Card', description: 'Figma node 229:17677. Navigable card with AttributeSmall (facility icon + store label) and body summary text. Tapping navigates to detailed metrics.',
+          id: 'team-metric-card', title: '[AX] Team Metric Card', description: 'Navigable card with AttributeSmall (facility icon + store label) and body summary text. Tapping navigates to detailed metrics.',
           preview: (
             <View style={{ gap: sp._150 }}>
               <TeamMetricCard
@@ -524,28 +533,6 @@ const useSections = (): Section[] => {
             </View>
           ),
         },
-        {
-          id: 'tag', title: '[LD 3.5] Tag', description: 'Figma node 218:271738. 11 colors × 3 variants (primary, secondary, tertiary). From @livingdesign/react Tag component.',
-          wide: true,
-          preview: (() => {
-            const colors: TagColor[] = ['warning', 'brand', 'positive', 'negative', 'info', 'edited', 'gray', 'cyan', 'orange', 'pink', 'yellow'];
-            const variants: TagVariant[] = ['primary', 'secondary', 'tertiary'];
-            return (
-              <View style={{ gap: sp._150 }}>
-                {variants.map(v => (
-                  <View key={v}>
-                    <Text style={{ fontSize: 11, color: c.gray100, fontFamily: 'monospace', marginBottom: sp._100, textTransform: 'capitalize' }}>{v}</Text>
-                    <View style={{ flexDirection: 'row', gap: sp._50, flexWrap: 'wrap' }}>
-                      {colors.map(clr => (
-                        <Tag key={`${clr}-${v}`} color={clr} variant={v}>Due today</Tag>
-                      ))}
-                    </View>
-                  </View>
-                ))}
-              </View>
-            );
-          })(),
-        },
       ],
     },
     {
@@ -571,7 +558,7 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'action-list-foryou', title: '[MW] ActionListItem / For You', description: 'Figma nodes 195:284915, 195:285036, 195:285091, 195:285149. Four "For You" action list variants with real LD 3.5 attribute icons (Location, Clock, Tag, User), status tags, and info Alert.',
+          id: 'action-list-foryou', title: '[MW] ActionListItem / For You', description: 'Four "For You" action list variants with real LD 3.5 attribute icons (Location, Clock, Tag, User), status tags, and info Alert.',
           wide: true,
           preview: (
             <View style={{ backgroundColor: c.white, borderRadius: rad.card }}>
@@ -654,7 +641,7 @@ const useSections = (): Section[] => {
       id: 'messaging', title: 'Messaging & Insight',
       entries: [
         {
-          id: 'insight-ai', title: '[AX] Insight (AI)', description: 'Figma node 19376:96628. Intelligence-informed variant — Blue 10 bg, sidekick logo (15×15), Body small (2-line max), optional full-width secondary Button. Matches allspark Insight.tsx.',
+          id: 'insight-ai', title: '[AX] Insight (AI)', description: 'Intelligence-informed variant — Blue 10 bg, sidekick logo (15×15), Body small (2-line max), optional full-width secondary Button. Matches allspark Insight.tsx.',
           preview: (
             <View style={{ gap: sp._200 }}>
               <Insight message="Data-based intelligence to support action." variant="intelligence-informed" />
@@ -672,7 +659,7 @@ const useSections = (): Section[] => {
           ),
         },
         {
-          id: 'assistant-button', title: '[AX] Assistant Button', description: 'Figma node 18097:341823. Sidekick AI squiggly mascot FAB. Two states: Enabled (light blue #4DBCF5) and Pressed (bright blue #10A4EE). 56×56px. Tap to invoke AI assistant.',
+          id: 'assistant-button', title: '[AX] Assistant Button', description: 'Sidekick AI squiggly mascot FAB. Two states: Enabled (light blue #4DBCF5) and Pressed (bright blue #10A4EE). 56×56px. Tap to invoke AI assistant.',
           preview: (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: sp._400 }}>
               <View style={{ alignItems: 'center', gap: sp._100 }}>
@@ -692,7 +679,7 @@ const useSections = (): Section[] => {
       id: 'overlays', title: 'Overlays & Sheets',
       entries: [
         {
-          id: 'bottom-sheet', title: '[LD 3.5] BottomSheet', description: 'Figma node 9541:2212. Slides up from bottom with scrim overlay, 20px top border-radius, swipe-to-dismiss, close X button, title, scrollable content, and actions slot. From @walmart/gtp-shared-components-3.',
+          id: 'bottom-sheet', title: '[LD 3.5] BottomSheet', description: 'Slides up from bottom with scrim overlay, 20px top border-radius, swipe-to-dismiss, close X button, title, scrollable content, and actions slot. From @walmart/gtp-shared-components-3.',
           wide: true,
           preview: (() => {
             const BSDemo = () => {
@@ -778,7 +765,7 @@ const useSections = (): Section[] => {
           })(),
         },
         {
-          id: 'core-bottom-sheet-store', title: '[MW] Core Bottom Sheet / Your Store', description: 'Figma node 24587:57152. LD BottomSheet with title "Your store", map placeholder, store details (facility icon + bold name + address), Directions link (external), divider, store number TextField, and Update button.',
+          id: 'core-bottom-sheet-store', title: '[MW] Core Bottom Sheet / Your Store', description: 'LD BottomSheet with title "Your store", map placeholder, store details (facility icon + bold name + address), Directions link (external), divider, store number TextField, and Update button.',
           wide: true,
           preview: (() => {
             const StoreSheetDemo = () => {
@@ -907,7 +894,7 @@ const useSections = (): Section[] => {
           })(),
         },
         {
-          id: 'success-bottom-sheet', title: '[MW] Success Bottom Sheet', description: 'Figma node 24251:31267. Two variants — "1st shift" (simple: confetti + title + subtitle + primary button) and "3rd shift" (confetti + "Up next" goal card + View details button + link). Confetti: colorful geometric shapes at 50% opacity.',
+          id: 'success-bottom-sheet', title: '[MW] Success Bottom Sheet', description: 'Two variants — "1st shift" (simple: confetti + title + subtitle + primary button) and "3rd shift" (confetti + "Up next" goal card + View details button + link). Confetti: colorful geometric shapes at 50% opacity.',
           wide: true,
           preview: (() => {
             const SuccessSheetDemo = () => {
@@ -998,38 +985,6 @@ const useSections = (): Section[] => {
         },
       ],
     },
-    {
-      id: 'icons', title: 'Icons',
-      entries: [
-        {
-          id: 'icon-gallery', title: 'Living Design Icons', description: 'SVG icons matching @walmart/gtp-shared-icons. Accepts color + size props.',
-          preview: (
-            <View style={{ gap: sp._200 }}>
-              <View style={{ flexDirection: 'row', gap: sp._200, alignItems: 'center', flexWrap: 'wrap' }}>
-                <HomeIcon color={c.gray160} size={24} />
-                <CalendarIcon color={c.gray160} size={24} />
-                <CheckCircleIcon color={c.success} size={24} />
-                <CheckCircleFillIcon color={c.success} size={24} />
-                <GridIcon color={c.gray160} size={24} />
-                <UserIcon color={c.gray160} size={24} />
-                <BellIcon color={c.warning} size={24} />
-                <ClockIcon color={c.blue100} size={24} />
-                <StarIcon color={c.spark100} size={24} />
-                <StarFillIcon color={c.spark100} size={24} />
-                <MenuIcon color={c.gray160} size={24} />
-                <ArrowRightIcon color={c.gray160} size={24} />
-              </View>
-              <View style={{ flexDirection: 'row', gap: sp._200, alignItems: 'flex-end' }}>
-                <HomeIcon color={c.blue100} size={16} />
-                <HomeIcon color={c.blue100} size={24} />
-                <HomeIcon color={c.blue100} size={32} />
-                <Text style={{ fontSize: 12, color: c.gray120, marginLeft: sp._100 }}>16 / 24 / 32</Text>
-              </View>
-            </View>
-          ),
-        },
-      ],
-    },
   ];
 };
 
@@ -1102,7 +1057,7 @@ export const CurrentScreen: React.FC<CurrentScreenProps> = ({
               color: c.white, fontWeight: 700, fontSize: 14,
             }}>AX</div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 15, color: c.navy, lineHeight: '1.2' }}>AX Components</div>
+              <div style={{ fontWeight: 700, fontSize: 15, color: c.navy, lineHeight: '1.2' }}>Patterns</div>
               <div style={{ fontSize: 11, color: c.gray120, lineHeight: '1.3' }}>PORTABLE KIT</div>
             </div>
           </div>
@@ -1117,8 +1072,8 @@ export const CurrentScreen: React.FC<CurrentScreenProps> = ({
               { key: 'typography' as const, label: 'Typography', icon: 'M9.93 13.5h4.14L12 7.98 9.93 13.5zM20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-4.05 16.5l-1.14-3H9.17l-1.12 3H5.96l5.11-13h1.86l5.11 13h-2.09z' },
               { key: 'icons' as const, label: `Icons (${ICON_COUNT + AX_ICON_COUNT})`, icon: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' },
               { key: 'illustrations' as const, label: `Illustrations (${TOTAL_ILLUSTRATION_COUNT})`, icon: 'M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z' },
-              { key: 'components' as const, label: 'Components', icon: 'M3 3h8v8H3V3zm0 10h8v8H3v-8zm10-10h8v8h-8V3zm0 10h8v8h-8v-8z' },
-              { key: 'screens' as const, label: `Cookbook (${SCREEN_COUNT})`, icon: 'M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z' },
+              { key: 'components' as const, label: 'Patterns', icon: 'M3 3h8v8H3V3zm0 10h8v8H3v-8zm10-10h8v8h-8V3zm0 10h8v8h-8v-8z' },
+              { key: 'screens' as const, label: `Blueprint (${SCREEN_COUNT})`, icon: 'M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z' },
             ] as const).map(tab => {
               const isActive = activePage === tab.key;
               return (
@@ -1478,11 +1433,11 @@ export const CurrentScreen: React.FC<CurrentScreenProps> = ({
             {/* Page Header */}
             <div style={{ padding: '48px 48px 24px' }}>
               <div style={{ fontSize: 38, fontWeight: 700, color: c.gray160, lineHeight: '1.2', fontFamily: 'EverydaySans, system-ui, sans-serif' }}>
-                AX Components
+                Patterns
               </div>
               <p style={{ fontSize: 16, color: c.gray120, marginTop: 8, maxWidth: 700, lineHeight: '1.6', fontFamily: 'EverydaySans, system-ui, sans-serif' }}>
-                A portable kit of MyWalmart AX components from <code style={{ fontSize: 14, backgroundColor: c.gray10, padding: '2px 6px', borderRadius: 4 }}>@walmart/ax-components</code> and Living Design icons.
-                Each component follows the Living Design specification with proper accessibility, semantic tokens, and responsive behavior.
+                Reusable MyWalmart AX patterns built from <code style={{ fontSize: 14, backgroundColor: c.gray10, padding: '2px 6px', borderRadius: 4 }}>@walmart/ax-components</code> and Living Design primitives.
+                Each pattern follows the Living Design specification with proper accessibility, semantic tokens, and responsive behavior.
               </p>
             </div>
 
@@ -1507,8 +1462,8 @@ export const CurrentScreen: React.FC<CurrentScreenProps> = ({
                 {/* Card Grid */}
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
-                  gap: 24,
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(520px, 1fr))',
+                  gap: 32,
                   padding: '0 48px',
                 }}>
                   {section.entries.map(entry => (
@@ -1528,9 +1483,9 @@ export const CurrentScreen: React.FC<CurrentScreenProps> = ({
                     >
                       {/* Preview Area */}
                       <div style={{
-                        padding: 24, backgroundColor: '#F7F7F8',
+                        padding: 32, backgroundColor: '#F7F7F8',
                         borderBottom: `1px solid ${c.gray20}`,
-                        minHeight: 80, display: 'flex', alignItems: 'stretch',
+                        minHeight: 120, display: 'flex', alignItems: 'stretch',
                       }}>
                         <div style={{ width: '100%' }}>{entry.preview}</div>
                       </div>

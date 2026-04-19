@@ -12,7 +12,7 @@
  * canonical component library — one source, many arrangements.
  */
 
-import React, { useState, Component } from 'react';
+import React, { useState, useCallback, Component } from 'react';
 import { PhoneFrame, DEVICES, DeviceId } from './PhoneFrame';
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -69,6 +69,7 @@ import { ModularsScenario } from './scenarios/ModularsScenario';
 import { FeaturesScenario } from './scenarios/FeaturesScenario';
 import { ManagerApprovalsScenario } from './scenarios/ManagerApprovalsScenario';
 import { MWHomeScenario } from './scenarios/MWHomeScenario';
+import { StepScenario } from './scenarios/StepScenario';
 
 // ═══════════════════════════════════════════════════════════════════════
 // TOKENS (matches App.tsx sidebar tokens)
@@ -104,18 +105,18 @@ interface ScenarioMeta {
 }
 
 const SCENARIOS: ScenarioMeta[] = [
-  // ── Base — starting point for all new screens ─────────────────────
-  {
-    id: 'base',
-    label: 'Base',
-    description: 'Home screen with fully functional MegaNav and action cards. Use this as the starting point when creating new screens — tap any MegaNav item to navigate to that inventory screen.',
-    category: 'screen',
-  },
-  // ── For You — Recipe-level completed For You screen ───────────────
+  // ── For You ───────────────────────────────────────────────────────
   {
     id: 'for-you',
     label: 'For You',
-    description: 'Model → Blueprint → Recipe. The complete For You screen: AX App Header, AX Clocking Widget, 7 personalized action items (Refrigeration, Stock Fresh, Stock Grocery ×2, Notes ×2, Learnings), 3 Things to know cards, and the AX Bottom Nav with floating AI assistant.',
+    description: 'The complete For You screen: AX App Header, AX Clocking Widget, 7 personalized action items, 3 Things to know cards, and the AX Bottom Nav with floating AI assistant.',
+    category: 'screen',
+  },
+  // ── Step ──────────────────────────────────────────────────────────
+  {
+    id: 'step',
+    label: 'Step',
+    description: 'Default build template with AX App Header and button group. Use as a starting point for step/flow screens.',
     category: 'screen',
   },
 ];
@@ -142,23 +143,27 @@ export const SandboxPage: React.FC = () => {
   const [themeId, setThemeId] = useState<ThemeId>('walmart');
   const [langId, setLangId] = useState<LangId>('en');
 
+  const [zoom, setZoom] = useState(1);
+
   const device = DEVICES.find(d => d.id === deviceId) || DEVICES[0];
   const scenario = SCENARIOS.find(s => s.id === scenarioId) || SCENARIOS[0];
   const theme = THEMES.find(t => t.id === themeId) || THEMES[0];
 
-  // Sync device to Blueprint frame when For You is selected
+  const zoomIn = useCallback(() => setZoom(z => Math.min(z + 0.1, 2)), []);
+  const zoomOut = useCallback(() => setZoom(z => Math.max(z - 0.1, 0.3)), []);
+  const zoomReset = useCallback(() => setZoom(1), []);
+  const zoomPercent = Math.round(zoom * 100);
+
   const handleScenarioChange = (id: string) => {
     setScenarioId(id);
     if (id === 'for-you' && deviceId !== 'blueprint') setDeviceId('blueprint');
-    if (id === 'base' && deviceId === 'blueprint') setDeviceId('iphone-15-pro');
   };
 
   // Navigation between scenarios (from bottom nav taps, MegaNav links, etc.)
   const handleNavigate = (screen: string) => {
     console.log('[Sandbox] navigate →', screen);
-    // Base / home screens return to whichever home-level scenario is active
     if (screen === 'home' || screen === 'foryou') {
-      setScenarioId(scenarioId === 'for-you' ? 'for-you' : 'base');
+      setScenarioId('for-you');
       return;
     }
     if (screen === 'todays-plan' || screen === 'plan') { setScenarioId('todays-plan'); return; }
@@ -179,15 +184,15 @@ export const SandboxPage: React.FC = () => {
 
   // Render the active scenario
   const renderScenario = () => {
-    const goBack = () => setScenarioId(scenarioId === 'for-you' ? 'for-you' : 'base');
+    const goBack = () => setScenarioId('for-you');
 
     switch (scenarioId) {
-      // ── Base ───────────────────────────────────────────────────────
-      case 'base':
-        return <MWHomeScenario onNavigate={handleNavigate} />;
-      // ── For You (Recipe) ───────────────────────────────────────────
+      // ── For You ────────────────────────────────────────────────────
       case 'for-you':
         return <MWHomeScenario onNavigate={handleNavigate} />;
+      // ── Step ───────────────────────────────────────────────────────
+      case 'step':
+        return <StepScenario onNavigate={handleNavigate} />;
       // ── Inventory screens (reachable via MegaNav from Base) ────────
       case 'todays-plan':
         return <TodaysPlanScenario onNavigate={handleNavigate} />;
@@ -239,7 +244,7 @@ export const SandboxPage: React.FC = () => {
         backgroundColor: c.white,
       }}>
         <h1 style={{ fontSize: 28, fontWeight: 700, color: c.navy, margin: '0 0 4px' }}>
-          Sandbox & QA
+          Sandbox
         </h1>
         <p style={{ fontSize: 14, color: c.gray100, margin: '0 0 20px', lineHeight: '1.5' }}>
           Preview scenarios on different devices, themes, and languages. Each scenario pulls from the single component library.
@@ -248,59 +253,84 @@ export const SandboxPage: React.FC = () => {
         {/* ── Control Bar ───────────────────────────────────────────── */}
         <div style={{
           display: 'flex', gap: 16, flexWrap: 'wrap' as const, paddingBottom: 16,
-          alignItems: 'flex-end',
+          alignItems: 'flex-end', justifyContent: 'space-between',
         }}>
-          {/* Scenario picker */}
-          <ControlGroup label="Scenario">
-            <select
-              value={scenarioId}
-              onChange={e => handleScenarioChange(e.target.value)}
-              style={selectStyle}
-            >
-              {SCENARIOS.map(s => (
-                <option key={s.id} value={s.id}>{s.label}</option>
-              ))}
-            </select>
-          </ControlGroup>
+          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' as const, alignItems: 'flex-end' }}>
+            {/* Scenario picker */}
+            <ControlGroup label="Scenario">
+              <select
+                value={scenarioId}
+                onChange={e => handleScenarioChange(e.target.value)}
+                style={selectStyle}
+              >
+                {SCENARIOS.map(s => (
+                  <option key={s.id} value={s.id}>{s.label}</option>
+                ))}
+              </select>
+            </ControlGroup>
 
-          {/* Device picker */}
-          <ControlGroup label="Device">
-            <select
-              value={deviceId}
-              onChange={e => setDeviceId(e.target.value as DeviceId)}
-              style={selectStyle}
-            >
-              {DEVICES.map(d => (
-                <option key={d.id} value={d.id}>{d.label}</option>
-              ))}
-            </select>
-          </ControlGroup>
+            {/* Device picker */}
+            <ControlGroup label="Device">
+              <select
+                value={deviceId}
+                onChange={e => setDeviceId(e.target.value as DeviceId)}
+                style={selectStyle}
+              >
+                {DEVICES.map(d => (
+                  <option key={d.id} value={d.id}>{d.label}</option>
+                ))}
+              </select>
+            </ControlGroup>
 
-          {/* Theme picker */}
-          <ControlGroup label="Theme">
-            <select
-              value={themeId}
-              onChange={e => setThemeId(e.target.value as ThemeId)}
-              style={selectStyle}
-            >
-              {THEMES.map(t => (
-                <option key={t.id} value={t.id}>{t.label}</option>
-              ))}
-            </select>
-          </ControlGroup>
+            {/* Theme picker */}
+            <ControlGroup label="Theme">
+              <select
+                value={themeId}
+                onChange={e => setThemeId(e.target.value as ThemeId)}
+                style={selectStyle}
+              >
+                {THEMES.map(t => (
+                  <option key={t.id} value={t.id}>{t.label}</option>
+                ))}
+              </select>
+            </ControlGroup>
 
-          {/* Language */}
-          <ControlGroup label="Language">
-            <select
-              value={langId}
-              onChange={e => setLangId(e.target.value as LangId)}
-              style={selectStyle}
-            >
-              {LANGUAGES.map(l => (
-                <option key={l.id} value={l.id}>{l.label}</option>
-              ))}
-            </select>
-          </ControlGroup>
+            {/* Language */}
+            <ControlGroup label="Language">
+              <select
+                value={langId}
+                onChange={e => setLangId(e.target.value as LangId)}
+                style={selectStyle}
+              >
+                {LANGUAGES.map(l => (
+                  <option key={l.id} value={l.id}>{l.label}</option>
+                ))}
+              </select>
+            </ControlGroup>
+          </div>
+
+          {/* Add new scenario */}
+          <button
+            onClick={() => alert('Add new scenario coming soon!')}
+            style={{
+              fontFamily: 'EverydaySans, -apple-system, sans-serif',
+              fontSize: 13,
+              fontWeight: 700,
+              padding: '9px 18px',
+              borderRadius: 8,
+              border: 'none',
+              backgroundColor: c.blue100,
+              color: '#ffffff',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              whiteSpace: 'nowrap' as const,
+            }}
+          >
+            <span style={{ fontSize: 18, lineHeight: 1, marginTop: -1 }}>+</span>
+            Add new scenario
+          </button>
         </div>
       </div>
 
@@ -308,29 +338,82 @@ export const SandboxPage: React.FC = () => {
       <div style={{
         flex: 1,
         display: 'flex',
-        flexDirection: 'row',
+        flexDirection: 'column',
         backgroundColor: '#EBF2FF',
-        overflow: 'auto',
+        overflow: 'hidden',
+        position: 'relative' as const,
       }}>
-        {/* Phone frame — centered */}
+        {/* Canvas — scrollable, centers the device */}
         <div style={{
           flex: 1,
+          overflow: 'auto',
           display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'center',
-          padding: '32px 24px',
-          minHeight: 0,
+          padding: '40px 24px',
         }}>
-          <PhoneFrame device={device}>
-            <ScenarioErrorBoundary
-              scenarioId={scenarioId}
-              onReset={() => setScenarioId(scenarioId === 'for-you' ? 'for-you' : 'base')}
-            >
-              {renderScenario()}
-            </ScenarioErrorBoundary>
-          </PhoneFrame>
+          {/*
+           * Sizer — explicit dimensions matching the final visual size.
+           * We override PhoneFrame's internal scale (pass scale:1) and apply
+           * the combined scale (device.scale × zoom) here so the scroll
+           * container knows the true rendered size.
+           */}
+          <div style={{
+            margin: 'auto',
+            width: device.width * device.scale * zoom,
+            height: device.height * device.scale * zoom,
+            flexShrink: 0,
+            position: 'relative' as const,
+            transition: 'width 0.15s ease, height 0.15s ease',
+          }}>
+            <div style={{
+              position: 'absolute' as const,
+              top: 0,
+              left: 0,
+              transform: `scale(${device.scale * zoom})`,
+              transformOrigin: 'top left',
+              transition: 'transform 0.15s ease',
+            }}>
+              <PhoneFrame device={{ ...device, scale: 1 }}>
+                <ScenarioErrorBoundary
+                  scenarioId={scenarioId}
+                  onReset={() => setScenarioId(scenarioId === 'for-you' ? 'for-you' : 'base')}
+                >
+                  {renderScenario()}
+                </ScenarioErrorBoundary>
+              </PhoneFrame>
+            </div>
+          </div>
         </div>
 
+        {/* Zoom controls — bottom-right */}
+        <div style={{
+          position: 'absolute' as const,
+          bottom: 20,
+          right: 20,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 2,
+          backgroundColor: c.white,
+          borderRadius: 10,
+          boxShadow: '0 2px 12px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06)',
+          padding: '4px 6px',
+          zIndex: 100,
+        }}>
+          <ZoomButton label="−" title="Zoom out" onClick={zoomOut} />
+          <button
+            onClick={zoomReset}
+            title="Reset zoom"
+            style={{
+              ...zoomBtnBase,
+              width: 48,
+              fontSize: 11,
+              fontWeight: 600,
+              color: c.gray160,
+            }}
+          >
+            {zoomPercent}%
+          </button>
+          <ZoomButton label="+" title="Zoom in" onClick={zoomIn} />
+        </div>
       </div>
     </div>
   );
@@ -359,6 +442,31 @@ const MetaRow: React.FC<{ label: string; value: string }> = ({ label, value }) =
   </div>
 );
 
+// ── Zoom button ──────────────────────────────────────────────────────
+
+const zoomBtnBase: React.CSSProperties = {
+  fontFamily: 'EverydaySans, -apple-system, sans-serif',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: 32,
+  height: 32,
+  borderRadius: 6,
+  border: 'none',
+  background: 'transparent',
+  cursor: 'pointer',
+  fontSize: 16,
+  fontWeight: 600,
+  color: c.gray160,
+  lineHeight: 1,
+};
+
+const ZoomButton: React.FC<{ label: string; title: string; onClick: () => void }> = ({ label, title, onClick }) => (
+  <button onClick={onClick} title={title} style={zoomBtnBase}>
+    {label}
+  </button>
+);
+
 // ═══════════════════════════════════════════════════════════════════════
 // SHARED STYLES
 // ═══════════════════════════════════════════════════════════════════════
@@ -379,4 +487,5 @@ const selectStyle: React.CSSProperties = {
   backgroundPosition: 'right 10px center',
   minWidth: 220,
 };
+
 

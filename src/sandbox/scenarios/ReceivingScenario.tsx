@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
-import { NavHeader, Tag } from '../../components';
+import { AppHeader, Tag } from '../../components';
 import type { TagColor } from '../../components';
 import { Button } from '../../components/Button';
 import { color, font, spacing, radius, shadow } from '../bridgeTokens';
@@ -118,7 +118,7 @@ const bb = StyleSheet.create({
 
 export const ReceivingScenario: React.FC<{ onBack?: () => void }> = ({ onBack }) => (
   <View style={s.root}>
-    <NavHeader title="Receiving" onBack={onBack} variant="back" />
+    <AppHeader headerTitle="Receiving" variant="subScreen" bannerOnClose={() => {}} headerLeft={{ onPress: onBack, accessibilityLabel: 'Back' }} />
     <ScrollView style={s.scroll} contentContainerStyle={s.content}>
       <FreightSectionHeader />
       <FilterPills />
