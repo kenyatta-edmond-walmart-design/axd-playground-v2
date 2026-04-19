@@ -15,6 +15,17 @@ import { AxAppHeader, AssociateAvatar } from './AxAppHeader';
 import { ClockingWidget } from '../components/ClockingWidget';
 import { TEAM_ILLUSTRATION_SVGS } from './teamIllustrationData';
 import { GOAL_ILLUSTRATION_SVGS } from './goalIllustrationData';
+// ── Prefab components — used in ForYouScreen for 1:1 match with component library ──
+import {
+  ActionListItem as PrefabActionListItem,
+  Attribute as PrefabAttribute,
+  Insight as PrefabInsight,
+  LdButton as PrefabLdButton,
+  Tag as PrefabTag,
+  LdLocationIcon,
+  LdUserIcon16,
+  LdClockIcon16,
+} from '../components';
 
 // =============================================================================
 // DESIGN TOKENS
@@ -578,99 +589,212 @@ const LdAlert: React.FC<{ variant?: 'info' | 'error' | 'warning' | 'success'; ch
 };
 
 // =============================================================================
-// "FOR YOU" SCREEN COMPOSITION
+// "FOR YOU" SCREEN COMPOSITION — Recipe level (matches MWHomeScenario)
 // =============================================================================
+
+// ── SVG icons for attribute rows ──────────────────────────────────────────────
+const LOC_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1C5.79 1 4 2.79 4 5c0 3.25 4 9 4 9s4-5.75 4-9c0-2.21-1.79-4-4-4zm0 5.5C7.17 6.5 6.5 5.83 6.5 5S7.17 3.5 8 3.5 9.5 4.17 9.5 5 8.83 6.5 8 6.5z" fill="#74767c"/></svg>`;
+const CLK_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1C4.134 1 1 4.134 1 8s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm.5 7.5V4H7.5v5H11V8H8.5z" fill="#74767c"/></svg>`;
+const USR_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2C6.343 2 5 3.343 5 5s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm0 7c-3.315 0-6 1.343-6 3v1h12v-1c0-1.657-2.685-3-6-3z" fill="#74767c"/></svg>`;
+const STAR_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>`;
+const locIconUri = `data:image/svg+xml,${encodeURIComponent(LOC_ICON_SVG)}`;
+const clkIconUri = `data:image/svg+xml,${encodeURIComponent(CLK_ICON_SVG)}`;
+const usrIconUri = `data:image/svg+xml,${encodeURIComponent(USR_ICON_SVG)}`;
+
+const StarFillIcon: React.FC<IconProps> = ({ color = '#0053E2', size = 24 }) => (
+  <Image source={{ uri: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="${color}"/></svg>`)}` }} style={{ width: size, height: size }} />
+);
+
+// ── Local helpers ─────────────────────────────────────────────────────────────
+const FyAttr: React.FC<{ iconUri: string; text: string }> = ({ iconUri, text }) => (
+  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+    <Image source={{ uri: iconUri }} style={{ width: 16, height: 16 }} />
+    <Text style={{ fontSize: 14, color: c.gray160, fontFamily: font }}>{text}</Text>
+  </View>
+);
+
+const FyTag: React.FC<{ color: 'brand' | 'warning' | 'negative'; children: string }> = ({ color, children }) => {
+  const bg = color === 'brand' ? '#e9f1fe' : color === 'warning' ? '#fff3cd' : '#fde8e8';
+  const fg = color === 'brand' ? '#0053e2' : color === 'warning' ? '#92400e' : '#b91c1c';
+  return (
+    <View style={{ backgroundColor: bg, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2, alignSelf: 'flex-start' }}>
+      <Text style={{ fontSize: 12, fontWeight: '700', color: fg, fontFamily: font }}>{children}</Text>
+    </View>
+  );
+};
+
+const FyCard: React.FC<{ title: string; body: string; action: string }> = ({ title, body, action }) => (
+  <View style={{ borderWidth: 1, borderColor: c.gray20, borderRadius: 12, padding: sp._200, marginHorizontal: sp._200, marginBottom: sp._200 }}>
+    <Text style={{ fontSize: 16, fontWeight: '700', color: c.gray160, fontFamily: font, marginBottom: sp._50 }}>{title}</Text>
+    <Text style={{ fontSize: 14, color: c.gray100, fontFamily: font, lineHeight: 20, marginBottom: sp._100 }}>{body}</Text>
+    <TouchableOpacity>
+      <Text style={{ fontSize: 14, color: c.gray160, fontFamily: font, textDecorationLine: 'underline' }}>{action}</Text>
+    </TouchableOpacity>
+  </View>
+);
 
 const ForYouScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('foryou');
 
   return (
     <View style={{ width: 440, height: 932, backgroundColor: c.white, borderRadius: 40, overflow: 'hidden', position: 'relative' }}>
-      {/* ── [AX] App Header — real component ── */}
+      {/* ── [AX] App Header — LOCKED ── */}
       <AxAppHeader
         headerTitle="For You"
         variant="screen"
         bannerOnClose={() => {}}
-        AssociateAvatar={
-          <AssociateAvatar associateName="Chris Kim" isClockedIn size="small" />
-        }
+        AssociateAvatar={<AssociateAvatar associateName="Chris Kim" isClockedIn size="small" />}
       />
 
       {/* ── Scrollable Content ── */}
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 120 }} showsVerticalScrollIndicator={false}>
 
-        {/* ── [AX] Clocking Widget — real component ── */}
+        {/* ── [AX] Clocking Widget — LOCKED ── */}
         <ClockingWidget
           clockState="clocked-in"
-          role="Stocking Day 1 TA"
+          role="Food & Consumables TL"
           schedule="Today, 7:30am – 4:00pm"
           mealBreak="12:00pm – 12:30pm"
           storeNumber="Store #972"
+          wmWeek="WM WK 9"
         />
 
-        {/* ── Your Actions — Section Header ── */}
-        <View style={{ paddingHorizontal: sp._200, paddingTop: sp._300 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: sp._50 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
-              <Text style={{ fontSize: 22, fontWeight: '700', color: c.gray160, fontFamily: font }}>Your actions</Text>
-              <Text style={{ fontSize: 16, color: c.gray100, fontFamily: font }}>(7)</Text>
+        {/* ── Your actions widget ── */}
+        <View style={{ backgroundColor: c.white }}>
+          {/* Section header */}
+          <View style={{ paddingHorizontal: sp._200, paddingTop: sp._300, paddingBottom: sp._50 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
+                <Text style={{ fontSize: 22, fontWeight: '700', color: c.gray160, fontFamily: font }}>Your actions</Text>
+                <Text style={{ fontSize: 16, fontWeight: '400', color: c.gray100, fontFamily: font }}> (7)</Text>
+              </View>
+              <Text style={{ fontSize: 15, fontWeight: '400', color: c.gray160, fontFamily: font, textDecorationLine: 'underline' }}>View all</Text>
             </View>
-            <Text style={{ fontSize: 14, fontWeight: '600', color: c.blue100, fontFamily: font }}>View all</Text>
+            <Text style={{ fontSize: 16, color: c.gray160, fontFamily: font, marginTop: sp._150 }}>
+              Your personalized actions, ordered by impact.
+            </Text>
           </View>
-          <Text style={{ fontSize: 14, color: c.gray100, fontFamily: font, marginBottom: sp._150 }}>
-            Your personalized actions, ordered by impact.
-          </Text>
-        </View>
+          <View style={{ paddingHorizontal: sp._200, paddingBottom: sp._100 }}>
+            <PrefabInsight message="Actions assigned for maximum customer value." variant="intelligence-informed" />
+          </View>
+          {/* Divider */}
+          <View style={{ height: 1, backgroundColor: c.gray20 }} />
 
-        {/* ── [AX] Insight (AI) — real component ── */}
-        <View style={{ paddingHorizontal: sp._200, marginBottom: sp._100 }}>
-          <Insight
-            message="Actions assigned for maximum customer value."
-            variant="intelligence-informed"
+          {/* Item 1 — Refrigeration alarms */}
+          <PrefabActionListItem
+            eyebrowText="Refrigeration alarms"
+            title="High Temperature Alarm in Produce A2-2"
+            statusTag={<PrefabTag color="brand">Active alarm</PrefabTag>}
+            actionType="chevron"
+            attributes={[
+              <PrefabAttribute icon={<LdLocationIcon />} text="Aisle A2-2" />,
+              <PrefabAttribute icon={<LdUserIcon16 />} text="Me, Jordan Taylor" />,
+            ]}
+            buttonGroup={<PrefabLdButton variant="secondary" size="medium" isFullWidth>Get started</PrefabLdButton>}
+            showDivider
+          />
+          {/* Item 2 — Stock Fresh */}
+          <PrefabActionListItem
+            eyebrowText="Stock Fresh"
+            title="Stock D80 Service Deli"
+            actionType="chevron"
+            attributes={[
+              <PrefabAttribute icon={<LdClockIcon16 />} text="25h (1,190 cases)" />,
+              <PrefabAttribute icon={<LdUserIcon16 />} text="Me, Jordan Taylor" />,
+            ]}
+            buttonGroup={<PrefabLdButton variant="secondary" size="medium" isFullWidth>Get started</PrefabLdButton>}
+            showDivider
+          />
+          {/* Item 3 — Stock Grocery */}
+          <PrefabActionListItem
+            eyebrowText="Stock Grocery"
+            title="Stock Aisle A5"
+            actionType="chevron"
+            attributes={[
+              <PrefabAttribute icon={<LdClockIcon16 />} text="25h (1,190 cases)" />,
+              <PrefabAttribute icon={<LdUserIcon16 />} text="Me, Jordan Taylor" />,
+            ]}
+            buttonGroup={<PrefabLdButton variant="secondary" size="medium" isFullWidth>Get started</PrefabLdButton>}
+            showDivider
+          />
+          {/* Item 4 — Stock Grocery */}
+          <PrefabActionListItem
+            eyebrowText="Stock Grocery"
+            title="Stock Aisle A5"
+            actionType="chevron"
+            attributes={[
+              <PrefabAttribute icon={<LdClockIcon16 />} text="25h (1,190 cases)" />,
+              <PrefabAttribute icon={<LdUserIcon16 />} text="Me, Jordan Taylor" />,
+            ]}
+            buttonGroup={<PrefabLdButton variant="secondary" size="medium" isFullWidth>Get started</PrefabLdButton>}
+            showDivider
+          />
+          {/* Item 5 — Notes / Fix DSL labels */}
+          <PrefabActionListItem
+            eyebrowText="Notes"
+            title="Fix DSL labels in A24"
+            statusTag={<PrefabTag color="warning">Due today</PrefabTag>}
+            actionType="chevron"
+            attributes={[
+              <PrefabAttribute icon={<LdClockIcon16 />} text="Daily tour" />,
+              <PrefabAttribute icon={<LdUserIcon16 />} text="Me, Jordan Taylor" />,
+            ]}
+            buttonGroup={<PrefabLdButton variant="secondary" size="medium" isFullWidth>Get started</PrefabLdButton>}
+            showDivider
+          />
+          {/* Item 6 — Notes / Clean bins */}
+          <PrefabActionListItem
+            eyebrowText="Notes"
+            title="Clean underneath produce bins"
+            statusTag={<PrefabTag color="warning">Due today</PrefabTag>}
+            actionType="chevron"
+            attributes={[
+              <PrefabAttribute icon={<LdClockIcon16 />} text="Daily tour" />,
+              <PrefabAttribute icon={<LdUserIcon16 />} text="Me, Jordan Taylor" />,
+            ]}
+            buttonGroup={<PrefabLdButton variant="secondary" size="medium" isFullWidth>Get started</PrefabLdButton>}
+            showDivider
+          />
+          {/* Item 7 — Learnings */}
+          <PrefabActionListItem
+            eyebrowText="Learnings"
+            title="Hazardous waste foundations"
+            statusTag={<PrefabTag color="negative">Overdue</PrefabTag>}
+            actionType="chevron"
+            attributes={[
+              <PrefabAttribute icon={<LdClockIcon16 />} text="Store essentials" />,
+              <PrefabAttribute icon={<LdUserIcon16 />} text="Me, Jordan Taylor" />,
+            ]}
+            buttonGroup={<PrefabLdButton variant="secondary" size="medium" isFullWidth>Get started</PrefabLdButton>}
           />
         </View>
 
-        {/* ── [AX] ActionListItems — real components ── */}
-        <ActionListItem
-          eyebrowText="Stock Consumables"
-          title="Stock D2 Health & Beauty"
-          description="Me, Jordan Taylor"
-          actionType="chevron"
-          sidekickAssigned
-          showDivider
-          buttonGroup={
-            <LdButton variant="secondary" isFullWidth>Get started</LdButton>
-          }
-        />
-        <ActionListItem
-          eyebrowText="Stock General Merchandise"
-          title="Stock D21 Books & Magazines"
-          description="Me"
-          actionType="chevron"
-          sidekickAssigned
-          showDivider
-        />
-        <ActionListItem
-          eyebrowText="Stock General Merchandise"
-          title="Stock D20 Toys"
-          description="Me"
-          actionType="chevron"
-          sidekickAssigned
-          showDivider
-        />
+        <View style={{ height: sp._200 }} />
 
+        {/* ── Things to know widget ── */}
+        <View style={{ backgroundColor: c.white }}>
+          <View style={{ paddingHorizontal: sp._200, paddingTop: sp._300, paddingBottom: sp._100 }}>
+            <Text style={{ fontSize: 22, fontWeight: '700', color: c.gray160, fontFamily: font }}>Things to know</Text>
+          </View>
+          <FyCard title="Planogram changes effective Monday" body="New shelf layouts for Grocery aisles A1–A8. Review the updated planogram in Store Hub before your shift." action="Learn more" />
+          <FyCard title="Great work this week, Chris!" body="You completed 12 of 12 assigned actions — 100% completion rate. Keep it up!" action="View details" />
+          <FyCard title="Store #972 Q1 results are in" body="Your store ranked in the top 10% for customer satisfaction in the region. Team huddle Friday at 7am." action="Learn more" />
+        </View>
+
+        <View style={{ height: sp._200 }} />
       </ScrollView>
 
       {/* ── [AX] Bottom Nav — 3-Tab — real component ── */}
       <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
         <AxBottomNav
           items={[
-            { key: 'foryou', label: 'For you', icon: BulletListIcon },
+            { key: 'foryou', label: 'For you', icon: StarFillIcon },
             { key: 'plan', label: "Today's plan", icon: AxCalendarIcon },
-            { key: 'team', label: 'Your team', icon: YourTeamIcon },
+            { key: 'team', label: 'My team', icon: YourTeamIcon },
           ]}
           activeItem={activeTab}
           onTabPress={setActiveTab}
+          fab
         />
       </View>
     </View>
@@ -1699,7 +1823,7 @@ export const ScreensShowcase: React.FC<ScreensShowcaseProps> = ({ searchQuery = 
 
       {/* Screen Cards */}
       {filtered.map((screen, idx) => (
-        <View key={screen.id}>
+        <View key={screen.id} nativeID={screen.id}>
           {/* Section divider per recipe */}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginHorizontal: 48, marginTop: idx === 0 ? 48 : 64, marginBottom: 24 } as any}>
             <Text style={{ fontSize: 20, fontWeight: '700', color: c.gray160, fontFamily: font }}>
