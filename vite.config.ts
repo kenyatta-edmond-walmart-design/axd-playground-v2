@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
 
 export default defineConfig({
+  base: '/axd-playground-v2/',
   define: {
     // react-native-web references `global` which doesn't exist in browsers
     global: 'globalThis',
